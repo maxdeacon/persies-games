@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Persie's games">
+<meta name="theme-color" content="#04060d">
+<title>Persie's game cupboard</title>
+<meta name="claude:search" content="A toddler sensory play app with 47 full-screen tap-and-drag games such as ripples, bubbles, fireworks, balloons, an aquarium and a dachshund to chase a ball. Dark neon home screen with a Vivid or Calm switch, a grown-up code gate, settings for play timer and rotation, and a four-finger hold to leave a game. Similar to baby sensory and touch-toy apps.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <section id="home" class="screen">
+    <div class="topbar">
+      <button id="lockBtn" class="round" aria-label="Lock the iPhone (grown-ups)"></button>
+      <button id="moreBtn" class="round" aria-label="Grown-up menu"></button>
+    </div>
+    <div class="logo"><b>Persie's</b><i>game cupboard</i></div>
+    <div id="seg" class="seg"></div>
+    <div id="pages"></div>
+    <div id="dots" class="dots"></div>
+  </section>
+
+  <section id="play" class="screen hidden">
+    <canvas id="cv"></canvas>
+    <div id="pill"></div>
+    <button id="closeBtn" class="hidden" aria-label="Leave game (grown-ups)"></button>
+    <div id="hold" class="hidden">
+      <svg viewBox="0 0 110 110">
+        <defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d6e"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#2a2f48" stroke-width="9"/>
+        <circle class="arc" cx="55" cy="55" r="46" fill="none" stroke="url(#hg2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 55 55)"/>
+        <text x="55" y="68" text-anchor="middle" font-size="38" font-weight="800" fill="#fff" font-family="Baloo 2,system-ui">3</text>
+      </svg>
+      <p>Keep holding to go back</p>
+    </div>
+  </section>
+
+  <div id="splash"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+<script src="core.js"></script>
+<script src="games-a.js"></script>
+<script src="games-b.js"></script>
+<script src="games-c.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
