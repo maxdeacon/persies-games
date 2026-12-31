@@ -216,16 +216,21 @@ function demoSVG() {
 function tour(done) {
   let step = 0;
   const steps = [
-    () => `${LOGO}<h2 style="margin-top:22px">Welcome!</h2><p>${games.length} tap-and-play games for little hands, with Rafa the sausage dog on the last page.</p><p>Before you hand it over, here's the one trick a grown-up needs: how to leave a game.</p>`,
     () => `<svg class="demo" viewBox="0 0 200 200">${demoSVG()}</svg><h2>Leaving a game</h2><p>Hold <strong>four fingers</strong> on the screen. A 3-2-1 countdown appears; keep holding until it finishes. Lift a finger and it cancels.</p><div class="try" id="try">Try it here with four fingers</div>`,
+    () => `<div style="width:84px;height:84px">${I.padlock}</div><h2>Lock the iPhone</h2><p>Turn on Guided Access before handing it over, so Persie can't swipe out of the cupboard.</p>
+      <ol class="steps" style="margin-bottom:0">
+        <li><b>1</b><span>Triple-click the <strong>side button</strong>.</span></li>
+        <li><b>2</b><span>Tap <strong>Start</strong> (top right).</span></li>
+        <li><b>3</b><span>To finish later: triple-click again, enter your passcode, tap <strong>End</strong>.</span></li></ol>
+      <p style="font-size:13.5px;color:#9aa0b4">Nothing happens on a triple-click? Switch it on once in Settings › Accessibility › Guided Access.</p>`,
   ];
   const o = overlay(`<div class="wt"></div>`);
   o.style.zIndex = 40;
   const wt = o.querySelector('.wt');
   function render() {
     const last = step === steps.length - 1;
-    wt.innerHTML = steps[step]() + `<div class="nav">${step ? '<button class="skip" data-a="back">Back</button>' : ''}<button class="cta" data-a="next">${last ? 'Done' : "Let's go"}</button></div><div class="pdots">${steps.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>${last ? '' : '<button class="skip" data-a="skip" style="padding:10px">Skip the tour</button>'}`;
-    if (step === 1) practice(wt.querySelector('#try'));
+    wt.innerHTML = steps[step]() + `<div class="nav">${step ? '<button class="skip" data-a="back">Back</button>' : ''}<button class="cta" data-a="next">${last ? 'Start playing' : 'Next'}</button></div><div class="pdots">${steps.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>${last ? '' : '<button class="skip" data-a="skip" style="padding:10px">Skip</button>'}`;
+    const tr = wt.querySelector('#try'); if (tr) practice(tr);
   }
   wt.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; if (a === 'back') step--; else if (a === 'next') { if (step === steps.length - 1) return finish(); step++; } else if (a === 'skip') return finish(); render(); });
   function finish() { S.seenIntro = true; save(); o.remove(); done && done(); }
@@ -348,6 +353,6 @@ function splash(next) {
   sp.addEventListener('pointerdown', end);
   id = requestAnimationFrame(f);
 }
-splash(() => { if (!S.seenIntro) tour(); });
+splash(() => tour()); // the grown-up tour shows on every launch
 window.PGC_app = { startGame, exitGame, S, settings, help, tour, gate };
 }
