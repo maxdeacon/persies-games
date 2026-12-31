@@ -216,18 +216,15 @@ function demoSVG() {
 function tour(done) {
   let step = 0;
   const steps = [
-    () => `${LOGO}<h2 style="margin-top:22px">Welcome!</h2><p>${games.length} tap-and-play games for little hands, with Rafa the sausage dog on the last page.</p><p>A grown-up stays in charge with a few simple tricks. This takes about a minute.</p>`,
+    () => `${LOGO}<h2 style="margin-top:22px">Welcome!</h2><p>${games.length} tap-and-play games for little hands, with Rafa the sausage dog on the last page.</p><p>Before you hand it over, here's the one trick a grown-up needs: how to leave a game.</p>`,
     () => `<svg class="demo" viewBox="0 0 200 200">${demoSVG()}</svg><h2>Leaving a game</h2><p>Hold <strong>four fingers</strong> on the screen. A 3-2-1 countdown appears; keep holding until it finishes. Lift a finger and it cancels.</p><div class="try" id="try">Try it here with four fingers</div>`,
-    () => `<div style="width:100%;max-width:320px" class="card"><div class="code">Code: five, six, eight, three</div><div class="pins"><i class="on"></i><i class="on"></i><i></i><i></i></div></div><h2>The grown-up code</h2><p>The padlock and ••• buttons on the cupboard ask for numbers written as words. Read them, type the digits, and you're into Settings.</p>`,
-    () => `<div style="width:84px;height:84px">${I.padlock}</div><h2>Lock the iPhone</h2><p>Turn on Guided Access once in <strong>Settings › Accessibility › Guided Access</strong>. Then triple-click the side button while the cupboard is open and tap Start.</p><p>Persie then can't swipe home or open notifications. Full steps are in Settings › Lock the iPhone.</p>`,
-    () => `<div style="width:90px;height:90px">${I.heart}</div><h2>Play together</h2><p>Some games are bright and fast, with brief flashes. Play is meant to be short, with a grown-up close by. Stop if Persie seems overwhelmed, dizzy or unwell, and don't use it if she's sensitive to flashing lights.</p>`,
   ];
   const o = overlay(`<div class="wt"></div>`);
   o.style.zIndex = 40;
   const wt = o.querySelector('.wt');
   function render() {
     const last = step === steps.length - 1;
-    wt.innerHTML = steps[step]() + `<div class="nav">${step ? '<button class="skip" data-a="back">Back</button>' : ''}<button class="cta" data-a="next">${last ? 'I understand' : step ? 'Next' : "Let's go"}</button></div><div class="pdots">${steps.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>${last ? '' : '<button class="skip" data-a="skip" style="padding:10px">Skip the tour</button>'}`;
+    wt.innerHTML = steps[step]() + `<div class="nav">${step ? '<button class="skip" data-a="back">Back</button>' : ''}<button class="cta" data-a="next">${last ? 'Done' : "Let's go"}</button></div><div class="pdots">${steps.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>${last ? '' : '<button class="skip" data-a="skip" style="padding:10px">Skip the tour</button>'}`;
     if (step === 1) practice(wt.querySelector('#try'));
   }
   wt.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; if (a === 'back') step--; else if (a === 'next') { if (step === steps.length - 1) return finish(); step++; } else if (a === 'skip') return finish(); render(); });
